@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171d1a">
+  <title>El despacho de regalos | Canjea tu código</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#inicio" aria-label="Inicio"><span class="brand-mark">✦</span> El despacho <span class="wordmark-small">de regalos</span></a>
+      <span class="secure-note"><span aria-hidden="true">✧</span> Correspondencia encantada</span>
+    </header>
+
+    <section class="hero" id="inicio" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">✦ UNA NOTICIA DEL MUNDO MÁGICO ✦</p>
+        <h1 id="page-title">Una sorpresa<br>te aguarda,<br><em>aprendiz.</em></h1>
+        <p class="intro">Has recibido una entrega especial. Escribe el código de tu tarjeta y deja que la magia revele lo que te espera.</p>
+        <form class="redeem-form" id="redeem-form" novalidate>
+          <label for="gift-code">Código de tu tarjeta</label>
+          <div class="input-row">
+            <input id="gift-code" name="gift-code" type="text" placeholder="Ej. MAGIA-2025" autocomplete="off" maxlength="24" aria-describedby="form-message">
+            <button type="submit">Revelar <span aria-hidden="true">✧</span></button>
+          </div>
+          <p class="form-message" id="form-message" aria-live="polite">Busca el código impreso en tu tarjeta de regalo.</p>
+        </form>
+        <div class="trust-line"><span class="tiny-star">✧</span> Una pequeña chispa puede cambiarlo todo.</div>
+      </div>
+
+      <div class="gift-scene" aria-label="Ilustración de una aprendiz de magia">
+        <div class="sun-disc"></div>
+        <span class="spark spark-one">✦</span><span class="spark spark-two">✳</span><span class="spark spark-three">·</span>
+        <div class="gift-shadow"></div>
+        <img class="apprentice-image" src="apprentice-wizard.png" alt="Aprendiz de magia con una varita y un grimorio">
+        <div class="gift-caption"><span>APRENDIZ DE MAGIA</span><span class="caption-line"></span><span>✦</span></div>
+      </div>
+    </section>
+
+    <footer class="footer"><span>¿Necesitas ayuda? <a href="mailto:hola@detalle.co">Envía una lechuza</a></span><span>✦ El despacho de regalos</span></footer>
+  </main>
+
+  <audio id="background-music" src="hedwigs-theme.mp3" autoplay loop preload="auto"></audio>
+  <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-label="Reproducir música de fondo">
+    <span class="music-icon" aria-hidden="true">♫</span><span class="music-label">Activar música</span>
+  </button>
+
+  <dialog class="result-dialog" id="result-dialog" aria-labelledby="dialog-title">
+    <button class="close-dialog" type="button" aria-label="Cerrar">×</button>
+    <section class="spin-stage" id="spin-stage">
+      <div class="dialog-icon">✧</div>
+      <p class="eyebrow">CÓDIGO ACEPTADO</p>
+      <h2 id="dialog-title">La ruleta de los libros</h2>
+      <p>Los siete títulos aguardan. Gira la ruleta para descubrir tu regalo.</p>
+      <div class="book-window" aria-live="polite">
+        <div class="book-pointer">▼</div>
+        <div class="book-reel" id="book-reel"></div>
+      </div>
+      <button class="dialog-ok spin-button" id="spin-button" type="button">Girar la ruleta <span>✧</span></button>
+    </section>
+    <section class="spin-result" id="spin-result" hidden>
+      <div class="dialog-icon">✦</div>
+      <p class="eyebrow">TU REGALO HA SIDO REVELADO</p>
+      <h2>¡Un clásico mágico!</h2>
+      <figure class="winning-book"><img src="reward-book.webp" alt="Portada de Harry Potter y la piedra filosofal"><figcaption>Tu próxima aventura</figcaption></figure>
+      <p>Tu aventura comienza con <strong>Harry Potter y la piedra filosofal</strong>.</p>
+      <button class="dialog-ok close-result" type="button">Maravilloso</button>
+    </section>
+  </dialog>
+</body>
+</html>
